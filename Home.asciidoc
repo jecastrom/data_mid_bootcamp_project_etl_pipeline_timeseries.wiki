@@ -44,3 +44,16 @@ endif::[]
 
 
 image::https:[width=900]
+
+== Objective
+
+Build a platform to handle time series data (metrics and events) from IoT devices, store them on a database and visualize it on a dashboard, creating a dataset from data pulled from an API.
+
+Technologies to be used:
+
+* AWS EC2 linux instance
+* Python
+* Docker containers
+** {url-influx}[InfluxDB (Open source Non-relational Time series database)]
+** {url-grafana}[Grafana (Open source Data visualization web tool)]
+

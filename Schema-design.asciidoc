@@ -60,7 +60,7 @@ endif::[]
 image::{image-url-ironhack}[width=70]
 
 
-== Schema design
+
 
 image::https://user-images.githubusercontent.com/63274055/155876108-16779d53-ddd2-448f-8f19-950f51feda3e.png[width=800]
 

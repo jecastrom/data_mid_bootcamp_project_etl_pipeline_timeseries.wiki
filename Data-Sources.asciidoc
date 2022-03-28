@@ -1,0 +1,107 @@
+:stylesheet: boot-darkly.css
+:linkcss: boot-darkly.css
+:my-name: Jorge Castro DAPT NOV2021
+:description:
+//:fn-xxx: Add the explanation foot note here bla bla
+ifdef::env-github[]
+:sectnums:
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+:experimental:
+:table-caption!:
+:example-caption!:
+:figure-caption!:
+:idprefix:
+:idseparator: -
+:linkattrs:
+:banner:
+:fontawesome-ref: http://fortawesome.github.io/Font-Awesome
+:icon-inline: {user-ref}/#inline-icons
+:icon-attribute: {user-ref}/#size-rotate-and-flip
+:video-ref: {user-ref}/#video
+:checklist-ref: {user-ref}/#checklists
+:list-marker: {user-ref}/#custom-markers
+:list-number: {user-ref}/#numbering-styles
+:imagesdir-ref: {user-ref}/#imagesdir
+:image-attributes: {user-ref}/#put-images-in-their-place
+:toc-ref: {user-ref}/#table-of-contents
+:para-ref: {user-ref}/#paragraph
+:literal-ref: {user-ref}/#literal-text-and-blocks
+:admon-ref: {user-ref}/#admonition
+:bold-ref: {user-ref}/#bold-and-italic
+:quote-ref: {user-ref}/#quotation-marks-and-apostrophes
+:sub-ref: {user-ref}/#subscript-and-superscript
+:mono-ref: {user-ref}/#monospace
+:css-ref: {user-ref}/#custom-styling-with-attributes
+:pass-ref: {user-ref}/#passthrough-macros
+endif::[]
+ifndef::env-github[]
+:imagesdir: ./
+endif::[]
+
+image::{}[width=1200]
+
+
+== Data Sources
+
+For this project I will use weather data, specifically Multi-Site Air-Quality Data:
+
+=== Data set for historical data
+{url-dataset}[Beijing Multi-Site Air-Quality Data Set (CSV files)]
+
+{url-dataset2}[Beijing Multi-Site Air-Quality Data Set from the Machine Learning Repository]
+
+	
+	
+This hourly data set considers 6 main air pollutants and 6 relevant meteorological variables at multiple sites in Beijing.
+	
+Measurements in Ug/m3
+
+What unit is Ug m3?   
+
+
+The concentration of an air pollutant (eg. ozone) is given in micrograms (one-millionth of a gram) per cubic meter air or µg/m3
+
+	
+`*_PM2.5:_*` refers to atmospheric particulate matter (PM) that have a diameter of less than 2.5 micrometers, which is about 3% the diameter of a human hair.
+	
+`*_PM10:_*` particles that are 10 micrometres or less, and are also called fine particles.
+	
+`*_SO2:_*` Sulphur dioxide is a colourless gas with an irritating pungent odour. It readily dissolves in water and is one of the main chemicals that causes acid rain. Sulphur dioxide is a common air pollutant. ... One of the main uses of sulphur dioxide is as a chemical intermediate in the production of sulphuric acid.
+	
+`*_NO2:_*` Nitrogen dioxide, or NO2, is a gaseous air pollutant composed of nitrogen and oxygen and is one of a group of related gases called nitrogen oxides, or NOx. NO2 forms when fossil fuels such as coal, oil, gas or diesel are burned at high temperatures.
+	
+`*_CO:_*` Carbon monoxide is often referred to as ‘The Silent Killer’. This is because you can't smell, hear or see carbon monoxide, yet it is a highly toxic gas which can have devastating consequences.
+	
+Carbon Monoxide (chemical symbol: CO) is a colourless, odourless and tasteless gas created by the incomplete combustion of fossil fuels (gas, oil, coal and wood). It is highly toxic to humans and animals.
+	
+`*_O3:_*` Ozone at ground level is a harmful air pollutant, because of its effects on people and the environment, and it is the main ingredient in “smog."
+	
+_TEMP_: temperature (degree Celsius)
+	
+_PRES_: pressure (hPa): Atmospheric pressure, also known as barometric pressure (after the barometer), is the pressure within the atmosphere of Earth. The standard atmosphere (symbol: atm) is a unit of pressure defined as 101,325 Pa (1,013.25 hPa; 1,013.25 mbar), which is equivalent to 760 mm Hg, 29.9212 inches Hg, or 14.696 psi.
+	
+_DEWP_: dew point temperature (degree Celsius): The dew point is the temperature below which the water vapour in a volume of air at a constant pressure will condense into liquid water. It is the temperature at which the air is saturated with moisture.
+	
+	RAIN: precipitation (mm)
+	
+	wd: wind direction
+	
+	WSPM: wind speed (m/s)
+	
+	station: name of the air-quality monitoring site
+
+
+image::https://user-images.githubusercontent.com/63274055/155881047-89febaf1-7c06-45c8-97c5-3fe312119177.png[width=800]
+
+=== External API for real-time data
+
+{url-api}[Weather API]
+
+	
+====
+''''
+====

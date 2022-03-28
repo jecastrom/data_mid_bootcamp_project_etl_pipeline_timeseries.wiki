@@ -64,8 +64,10 @@ image::{image-url-ironhack}[width=1200]
 
 https://github.com/jecastrom/time_series_pro/blob/master/files_for_project/PRSA_Data_20130301-20170228/04_live_data_weather_api_schedule.ipynb[Automating workflow: Jupyter Notebook]
 
+https://user-images.githubusercontent.com/63274055/156502444-0cb04a4b-65a5-46ec-9d45-fcf1bbb2ab81.pn[Enlarge image]
 
-image::https://user-images.githubusercontent.com/63274055/156502444-0cb04a4b-65a5-46ec-9d45-fcf1bbb2ab81.png[width=800]
+
+image::https://user-images.githubusercontent.com/63274055/156502444-0cb04a4b-65a5-46ec-9d45-fcf1bbb2ab81.png[width=1200]
 
 There are many ways we can automate these tasks:  
 
@@ -105,6 +107,9 @@ while True:
 
 I have created two executable python files and are running on the EC2 instance:
 
+https://user-images.githubusercontent.com/63274055/156560998-7fa898b5-4c22-401b-99cc-93d1c01ba848.png[Enlarge Image]
+
+
 image::https://user-images.githubusercontent.com/63274055/156560998-7fa898b5-4c22-401b-99cc-93d1c01ba848.png[width=800]
 
 * `*_live_data_weather_api.py_*`: Script for the data ingestion from the weather API
@@ -121,6 +126,9 @@ ps -aux | grep "python"
 
 TIP: It works! The job scheduler is working as expected, reading the data weather from the API, processing it and writing the DataFrame to InfluxDB at the specified interval.
 
+https://user-images.githubusercontent.com/63274055/156603499-98bab7b2-db1f-4be2-a126-dfee7656f39f.png[Enlarge image]
+
+
 
 
 image::https://user-images.githubusercontent.com/63274055/156603499-98bab7b2-db1f-4be2-a126-dfee7656f39f.png[width=400]
@@ -128,6 +136,10 @@ image::https://user-images.githubusercontent.com/63274055/156603499-98bab7b2-db1
 ====
 ''''
 ====
+
+https://user-images.githubusercontent.com/63274055/156604024-c2858d12-2aa8-48a8-adfa-ec3557a0dc28.png[Enlarge image]
+
+
 
 image::https://user-images.githubusercontent.com/63274055/156604024-c2858d12-2aa8-48a8-adfa-ec3557a0dc28.png[width=400]
 

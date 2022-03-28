@@ -69,6 +69,8 @@ The platform is going to have 2 parts:
 * Part II: Ingestion of the API json files
 
 
+https://user-images.githubusercontent.com/63274055/155882508-9521a27a-ab84-4b6f-9b1e-ed2dd7f3ffd5.png[Enlarge image]
+
 
 image::https://user-images.githubusercontent.com/63274055/155882508-9521a27a-ab84-4b6f-9b1e-ed2dd7f3ffd5.png[width=1200]
 

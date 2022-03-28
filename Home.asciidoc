@@ -1,6 +1,6 @@
 :stylesheet: boot-darkly.css
 :linkcss: boot-darkly.css
-:image-url-ironhack: https://user-images.githubusercontent.com/63274055/160460007-b3c74f93-45ad-46b0-9fc4-ae57aaaee572.png
+:image-url-ironhack: https://user-images.githubusercontent.com/63274055/160503568-2c982a59-a5e1-46af-8347-2ae4dfc79138.png
 :my-name: Jorge Castro DAPT NOV2021
 :description:
 //:fn-xxx: Add the explanation foot note here bla bla

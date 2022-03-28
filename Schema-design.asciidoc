@@ -90,6 +90,8 @@ image::https://user-images.githubusercontent.com/63274055/155858881-87e70763-f16
 The TimeStamp will be in the format of Zulu time
 A timestamp in Zulu format would look like TZ. That is a date “YYYY-MM-DD” with the four-digit Year, two-digit month and two-digit day, “T” for “time,” followed by a time formatted as “HH:MM:SS” with hours, minutes and seconds, all followed with a “Z” to denote that it is Zulu format.
 
-Zulu (short for "Zulu time") is used in the military and in navigation generally as a term for Universal Coordinated Time (UCT), sometimes called Universal Time Coordinated ( UTC ) or Coordinated Universal Time (but abbreviated UTC), and formerly called Greenwich Mean Time.
+Zulu (short for "Zulu time") is used in the military and in navigation generally as a term for Universal Coordinated Time (UCT), sometimes called Universal Time Coordinated ( UTC ) or Coordinated Universal Time (but abbreviated UTC), and formerly called Greenwich Mean Time.  
+
+https://user-images.githubusercontent.com/63274055/155892558-3f9526e5-092b-4685-aac7-e8d7fcb7f8b0.png[Enlange inage]
 
 image::https://user-images.githubusercontent.com/63274055/155892558-3f9526e5-092b-4685-aac7-e8d7fcb7f8b0.png[width=1200]

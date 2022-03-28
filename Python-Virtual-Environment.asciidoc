@@ -1,0 +1,47 @@
+== Setting up Python virtual environment 
+
+* I provisioned a EC2 instance in AWS running Ubuntu. Docker is already installed by default on the EC2 Cloud9 instance.
+
+image::https://user-images.githubusercontent.com/63274055/155895818-2b6befbe-50d1-400e-bbdc-e47f77fe380b.png[width=800]
+
+====
+''''
+====
+
+* On the security group, I have set two Inbound Rules (this are nothing but firewall rules). I have opened the port 8086 to access InfluxDB and the port 3000 to access Grafana using the `Public IPv4 DNS` name.
+
+image::https://user-images.githubusercontent.com/63274055/155896199-3155b474-e69c-48a0-ac62-83b0969560de.png[width=600]
+
+====
+''''
+====
+
+
+* To avoid having a new IP address every time I stop and start the instance, in order to have a fixed Public IPv4 address, I set up Elastic IP and associated it to the EC2 Cloud9 instance.
+
+image::https://user-images.githubusercontent.com/63274055/155896874-81e602ec-e11c-4827-8c65-c52646a5fb40.png[width=800]
+
+====
+''''
+====
+
+
+* Create a directory for the project and cd into it.  
+
+
+** To create the Python virtual environment:
+
+```bash
+python3 -m venv project-venv
+```
+** To verify that the virtual environment was installed:
+
+```bash
+ls -ltr project-venv/bin
+```
+
+** To activate the virtual environment:
+
+```bash
+source project-venv/bin/activate
+```

@@ -1,0 +1,185 @@
+
+== Building Part II, step 1 and 2 (Ingestion of live Data from the Weather API to InfluxDB on AWS EC2 instance)
+
+[NOTE]
+====
+What is an API:
+
+APIs, short for Application Programming Interfaces, are software-to-software interfaces. Meaning, they allow different applications to talk to each other and exchange information or functionality. This allows businesses to access another business’s data, piece of code, software, or services in order to extend the functionality of their own products — all while saving time and money.  
+
+
+====
+
+[NOTE]
+====
+What is an API Call:
+
+An API call is the process of a client application submitting a request to an API and that API retrieving the requested data from the external server or program and delivering it back to the client.
+====
+
+
+image::https://user-images.githubusercontent.com/63274055/156236321-2d170d60-0229-4453-b937-2b251ecc688c.png[width=800]
+
+{url-live}[Ingestion of live Data from the Weather API to InfluxDB on AWS EC2 instance Jupyter Notebook]
+
+====
+''''
+====
+
+In order to separate the historical data coming from the csv files and the live data coming from the weather API, I needed to create a different bucket in InfluxDB.
+
+image::https://user-images.githubusercontent.com/63274055/156357096-7b137d2f-7c5c-4a9f-80ee-5a1b48e1b901.png[width=400]
+
+====
+''''
+====
+
+This are the steps we go through in this script:
+
+* To query the API with the "request" library as specified in the  https://www.weatherapi.com/docs/[Weather API documentation]  
+* Format the timestamp
+* "Normalize" or flatten in tabular form the json object with the json_normalize() function
+* Rename the columns
+* Filter out the columns we need on a DataFrame
+* Set up the connection string and call the API using the InfluxDB client as outlined in the  https://docs.influxdata.com/influxdb/cloud/api-guide/client-libraries/python/[InfluxDB documentation]
+
+
+* Write the data into InfluxDB https://www.influxdata.com/blog/writing-data-to-influxdb-with-python/[(influxDB documentation 1)] and https://docs.influxdata.com/influxdb/cloud/api-guide/client-libraries/python/[(influxDB documentation 2)]
+
+====
+''''
+====
+
+* Import libraries
+```py
+from numpy import float64, int32, string_
+import requests
+import json
+import pandas as pd
+from pandas import json_normalize
+import datetime as dt
+```
+
+* Import the influxdb API client
+
+```py
+
+import influxdb_client
+from influxdb_client.client.write_api import SYNCHRONOUS
+```
+====
+''''
+====
+
+* Load the configuration from the json file (Having the API key on a separate file, we are not exposing the key on the code publicly)
+```py
+
+with open("api_config.json") as json_data_file:
+    config = json.load(json_data_file)
+```
+====
+''''
+====
+
+* The Payload of an API Module is the body of your request and response message. It contains the data that you send to the server when you make an API request. You can send and receive Payload in different formats, for instance JSON.
+
+* Here we can send the variable "Key" which contains the API key being read from the json file. The "q" is a query parameter of the API based on the location.
+
+* "aqi" is a parameter to enable or disable to receive air quality data in forecast API output.
+In the API documentation we obtain and compose the url to request the "current json" using the "request" library.
+```py
+payload = {'Key': config['Key'], 'q': 'Berlin', 'aqi': 'no'}
+r = requests.get("http://api.weatherapi.com/v1/current.json", params=payload)
+```
+====
+''''
+====
+
+* Here we create an object called r_string with the request and apply the .json() function to create the json file. If the response is not written in json format, it would give us an error message.
+```py
+r_string = r.json()
+print(r_string)`
+```
+image::https://user-images.githubusercontent.com/63274055/156451415-c28005d0-ae25-4a3c-a2c7-1265c6cc16d9.png[width=800]
+
+* In the following image, we can have a better view of the nested json response:
+
+image::https://user-images.githubusercontent.com/63274055/156452722-88ffeb49-5dd7-407f-aa6c-61b21f8d2424.png[width=300]
+
+image::https://user-images.githubusercontent.com/63274055/156452846-d252afc4-583c-4fe1-9051-403510def163.png[width=400]
+====
+''''
+====
+* In the previous cell, we can see the response, we obtain a json file with nested fields. So for us to deal effectively with this data, it is best to deal with a table layout, where we can have column names. So we normalize the nested json with the json_normalize() function. To "normalize" in this context is to convert the nested json or this  semi-structured JSON data into tabular data, a flat table.
+```py
+normalized = json_normalize(r_string)
+```
+image::https://user-images.githubusercontent.com/63274055/156461304-8a69c7be-cfa0-4748-b7cd-33eb9fcdbd60.png[width=600]
+
+image::https://user-images.githubusercontent.com/63274055/156462078-8db4fee1-e99f-491c-8623-a26a796bf379.png[width=600]
+====
+''''
+====
+* Adding a new column 'TimeStamp'.
+* Transforming the time from "localtime_epoch" to YYYY-MM-DDTHH:MM:SS format.
+* From Weather API we only get time in "local" time format, not in UTC time format. This is the reason why we have to have this timestamp format with +02.00 which is very important (for Berlin) otherwise TS will be in UTC and therefore in the future -> it will not get shown on the board
+```py
+normalized['TimeStamp'] = normalized['location.localtime_epoch'].apply(lambda s : dt.datetime.fromtimestamp(s).strftime('%Y-%m-%dT%H:%M:%S+02:00'))
+```
+====
+''''
+====
+
+* After the json "normalization" we have to rename the columns with names meaningful to us.
+```py
+normalized.rename(columns={'location.name': 'location', 
+      'location.region': 'region',
+      'current.temp_c': 'temp_c',
+      'current.wind_kph': 'wind_kph'
+      }, inplace=True)     
+print(normalized)
+print(normalized.dtypes)
+```
+====
+''''
+====
+
+* Here again, we must set the timestamp as the index as its the norm for our time series database 
+```py
+normalized.set_index('TimeStamp', inplace = True)
+```
+====
+''''
+====
+
+* The ex_df is the final DataFrame to export or to write into the database. Also we filter out just the columns that we are going to export, in our case, temp and wind for export. So we select only the data we need from the whole bunch of data that we fetched from the API response.
+
+```py
+ex_df = normalized.filter(['temp_c','wind_kph'])      
+
+print(ex_df)
+print(ex_df.dtypes)
+```
+====
+''''
+====
+
+* Setting up Database (Connection string) using the InfluxDB client
+```py
+client = influxdb_client.InfluxDBClient(
+    url='ec2-35-157-40-78.eu-central-1.compute.amazonaws.com:8086',
+    token='z7o_5pRpzKhz6yv9eJezq575NsOfQJkzVukK8YfSkrqZ_B-RHZs1f2mYoOR67J6mKb_Wh_clzBuhz0AVTTW0Sg==',
+    org='my-org'
+)
+```
+====
+''''
+====
+
+* Write the data to the database InfluxDB into measurement
+```py
+write_api = client.write_api(write_options=SYNCHRONOUS)
+message = write_api.write(bucket='live_weather',org='my-org',record = ex_df, data_frame_measurement_name = 'api')
+write_api.flush()
+print(message)
+```

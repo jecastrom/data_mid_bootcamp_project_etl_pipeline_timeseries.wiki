@@ -60,7 +60,7 @@ endif::[]
 image::{image-url-ironhack}[width=70]
 
 
-== Building Part I, step 4 and 5 (Setting up a Grafana dashboard in the AWS EC2 instance and query the data)
+
 
 image::https://user-images.githubusercontent.com/63274055/156251632-20b23e64-4707-4d09-96c6-ce6e06971a81.png[width=800]
 

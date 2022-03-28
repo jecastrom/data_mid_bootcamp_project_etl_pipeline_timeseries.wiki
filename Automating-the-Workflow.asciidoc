@@ -1,0 +1,74 @@
+
+== Automating workflow: Data Ingestion from the Weather API to InfluxDB on AWS EC2 instance
+https://github.com/jecastrom/time_series_pro/blob/master/files_for_project/PRSA_Data_20130301-20170228/04_live_data_weather_api_schedule.ipynb[Automating workflow: Jupyter Notebook]
+
+
+image::https://user-images.githubusercontent.com/63274055/156502444-0cb04a4b-65a5-46ec-9d45-fcf1bbb2ab81.png[width=800]
+
+There are many ways we can automate these tasks:  
+
+* CRON job
+
+* AWS Lambda 
+
+* AirFlow
+
+* Python libraries
+
+Considering that we only have two source systems and one target system, I used the Python Schedule library
+
+```py
+import time
+import schedule
+from numpy import float64, int32, string_
+import requests
+import json
+import pandas as pd
+from pandas import json_normalize
+import datetime as dt
+```
+
+```py
+def run_script():
+    with open('live_data_weather_api.py') as f:
+        script = f.read()
+    exec(script)
+    print('Script executed')
+schedule.every(1).hours.do(run_script)
+
+while True:
+    schedule.run_pending()
+    time.sleep(1)
+```
+
+I have created two executable python files and are running on the EC2 instance:
+
+image::https://user-images.githubusercontent.com/63274055/156560998-7fa898b5-4c22-401b-99cc-93d1c01ba848.png[width=800]
+
+* `*_live_data_weather_api.py_*`: Script for the data ingestion from the weather API
+
+* `*_scheduler_*`: Job Scheduler to run the script every hour.
+
+To verify what Python processes are running:
+
+```bash
+ps -aux | grep "python"
+```
+
+
+
+TIP: It works! The job scheduler is working as expected, reading the data weather from the API, processing it and writing the DataFrame to InfluxDB at the specified interval.
+
+
+
+image::https://user-images.githubusercontent.com/63274055/156603499-98bab7b2-db1f-4be2-a126-dfee7656f39f.png[width=400]
+
+====
+''''
+====
+
+image::https://user-images.githubusercontent.com/63274055/156604024-c2858d12-2aa8-48a8-adfa-ec3557a0dc28.png[width=400]
+
+====
+''''
+====

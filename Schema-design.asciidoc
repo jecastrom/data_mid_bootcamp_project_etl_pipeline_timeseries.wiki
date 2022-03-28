@@ -59,9 +59,15 @@ endif::[]
 
 image::{image-url-ironhack}[width=1200]
 
+====
+....
+====
 
 
-https://user-images.githubusercontent.com/63274055/155876108-16779d53-ddd2-448f-8f19-950f51feda3e.png[Enlarge image]
+
+https://user-images.githubusercontent.com/63274055/155876108-16779d53-ddd2-448f-8f19-950f51feda3e.png[Enlarge image]  
+
+
 
 image::https://user-images.githubusercontent.com/63274055/155876108-16779d53-ddd2-448f-8f19-950f51feda3e.png[width=1200]
 

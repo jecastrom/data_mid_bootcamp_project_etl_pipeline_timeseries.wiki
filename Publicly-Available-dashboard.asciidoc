@@ -1,0 +1,74 @@
+
+== Public sharing of the Grafana dashboards for this project
+
+Now, I want to be able to share this project with my teacher, so they can see the result. The actual front end of this data pipeline is going to be the Grafana dashboards.
+
+Grafana can be very strong in authentication, they have basic authentication, we can set users, passwords and roles of viewer, editor or admin. They do not have built in 2FA but we can enable OAuth2 authentication from several identity providers:
+
+* Azure AD  
+* GitHub  
+* Google   
+
+to name a few.  
+
+However I wanted some dashboards to have public access, just a link so they can be viewed. Grafana of course has a built in user authentication system with password authentication enabled by default.
+
+We can disable authentication by enabling anonymous access. So I found a way to setup Grafana so I did not expose the entire server to be accessed anonymously.
+
+. I created a second Grafana Org called "Public Org." with the anonymous authentication settings recommended on the Grafana docs. This Public Org has a "viewer" role.
+
+. Then created the admin account for the default Org called Main Org which we do not need to name specifically on the docker compose file.
+
+So the final docker compose yml file looks like so:
+
+```yml
+version: '2'
+services:
+  influxdb:
+    image: influxdb:2.0
+    ports:
+      - '8086:8086' 
+    volumes:
+      - ./data:/var/lib/influxdb2
+      - ./config:/etc/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=my-user
+      - DOCKER_INFLUXDB_INIT_PASSWORD=my-password
+      - DOCKER_INFLUXDB_INIT_ORG=my-org 
+      - DOCKER_INFLUXDB_INIT_BUCKET=air-quality
+  grafana:
+    image: grafana/grafana:8.1.1-ubuntu
+    ports:
+      - '3000:3000'
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - INFLUXDB_DB=db0
+      - INFLUXDB_ADMIN_USER=admin
+      - INFLUXDB_ADMIN_PASSWORD=pw12345
+      - INFLUXDB_ADMIN_USER_PASSWORD=admin
+      - INFLUXDB_USERNAME=user
+      - INFLUXDB_PASSWORD=user12345    
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_NAME=Public Org.
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+      - GF_AUTH_ANONYMOUS_HIDE_VERSION=true 
+      
+    volumes:
+      - ./gfdata:/var/lib/grafana
+```
+This is the difference from the previous docker compose file I had out together:
+
+image::https://user-images.githubusercontent.com/63274055/158197834-2005997c-2044-4e11-8787-1ac1ceaef2c6.png[width=800]
+
+
+== Installing the necessary Python libraries on EC2 virtual environment
+
+* On the EC2 terminal, within the Python virtual environment folder, I had to install the Python libraries needed to run the pipeline:
+
+* InfluxDB Python client
+* Requests
+* Pandas
+* Numpy
+* Schedule

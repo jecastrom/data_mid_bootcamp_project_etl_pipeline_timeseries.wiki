@@ -58,3 +58,18 @@ ifndef::env-github[]
 endif::[]
 
 image::{image-url-ironhack}[width=1200]
+
+
+== Installing the necessary Python libraries on EC2 virtual environment
+
+* On the EC2 terminal, within the Python virtual environment folder, I had to install the Python libraries needed to run the pipeline:
+
+* InfluxDB Python client
+* Requests
+* Pandas
+* Numpy
+* Schedule
+
+====
+''''
+====

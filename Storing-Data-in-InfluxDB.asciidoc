@@ -1,4 +1,4 @@
-image::https://user-images.githubusercontent.com/63274055/160404410-83e704c9-33e4-4d47-95dd-670c8fee426f.png[width=1200]
+image::https://user-images.githubusercontent.com/63274055/160493319-4d7847e0-e4b3-4432-a2f8-8fb1996756e0.png[width=1200]
 
 
 == How is the data stored in the database (InfluxDB)  

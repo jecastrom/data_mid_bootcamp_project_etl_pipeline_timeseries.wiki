@@ -67,7 +67,9 @@ Created a token in InfluxDB so I was able to write data into the database from t
 
 .. Create a token:
 
-Data => Tokens => Create tokens = All access token, added a description: Python Client
+Data => Tokens => Create tokens = All access token, added a description: Python Client                     
+
+https://user-images.githubusercontent.com/63274055/155898519-a1ec354a-5f59-4dd0-bd4d-8dfaf9674a45.png[Enlarge image]
 
 image::https://user-images.githubusercontent.com/63274055/155898519-a1ec354a-5f59-4dd0-bd4d-8dfaf9674a45.png[width=400]
 

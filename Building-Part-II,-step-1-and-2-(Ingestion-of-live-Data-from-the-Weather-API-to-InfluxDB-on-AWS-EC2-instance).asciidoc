@@ -60,7 +60,7 @@ endif::[]
 image::{image-url-ironhack}[width=70]
 
 
-== Building Part II, step 1 and 2 (Ingestion of live Data from the Weather API to InfluxDB on AWS EC2 instance)
+
 
 [NOTE]
 ====

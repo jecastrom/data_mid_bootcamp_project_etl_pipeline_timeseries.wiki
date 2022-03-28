@@ -62,7 +62,7 @@ image::{image-url-ironhack}[width=1200]
 
 
 
-image::https://user-images.githubusercontent.com/63274055/155876108-16779d53-ddd2-448f-8f19-950f51feda3e.png[width=800]
+image::https://user-images.githubusercontent.com/63274055/155876108-16779d53-ddd2-448f-8f19-950f51feda3e.png[width=1200]
 
 Now that we know how our data is structured we look at our access patters, how do we actually want to access our data.
 

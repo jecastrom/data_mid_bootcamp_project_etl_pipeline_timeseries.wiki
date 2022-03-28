@@ -66,8 +66,8 @@ The first part is the database storing the data. For this I will be using Influx
 
 In InfluxDB we can build queries and visualize them there on an integrated graphical interface. However I will not be using InfluxDB to visualize the data as we cannot allow the stakeholders and users that will be consuming this data to have direct access to the database. 
 
-image::https://user-images.githubusercontent.com/63274055/155841851-0e80a26f-431e-45a7-88f2-113ae0598fbf.gif[width=800]
+image::https://user-images.githubusercontent.com/63274055/155841851-0e80a26f-431e-45a7-88f2-113ae0598fbf.gif[width=1200]
 
 It is best to have a front end that will display some sort of dashboard such as Grafana in our case.
 
-image::https://user-images.githubusercontent.com/63274055/155845094-0c165537-ce41-4324-83d4-5d439743c28e.gif[width=800]
+image::https://user-images.githubusercontent.com/63274055/155845094-0c165537-ce41-4324-83d4-5d439743c28e.gif[width=1200]

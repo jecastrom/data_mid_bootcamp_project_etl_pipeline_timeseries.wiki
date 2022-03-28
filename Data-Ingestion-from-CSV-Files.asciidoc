@@ -64,9 +64,21 @@ image::{image-url-ironhack}[width=1200]
 
 == Building Part I, steps 1, 2 and 3 (Inserting data to the database from csv dataset)
 
-image::https://user-images.githubusercontent.com/63274055/156252197-e2730015-82fa-4401-98cf-81d4579e04e4.png[width=800]
+https://user-images.githubusercontent.com/63274055/156252197-e2730015-82fa-4401-98cf-81d4579e04e4.png[Enlarge image]   
 
-{url-insert}[Building Part I, steps 1, 2 and 3 Jupyter Notebook]
+image::https://user-images.githubusercontent.com/63274055/156252197-e2730015-82fa-4401-98cf-81d4579e04e4.png[width=1200]   
+
+====
+''''
+====
+
+
+{url-insert}[Building Part I, steps 1, 2 and 3 Jupyter Notebook]   
+
+====
+''''
+====
+
 
 
 

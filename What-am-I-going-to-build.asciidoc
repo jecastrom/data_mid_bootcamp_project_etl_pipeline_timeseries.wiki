@@ -61,7 +61,6 @@ image::{image-url-ironhack}[width=70]
 
 
 
-== What I am going to build
 
 
 The platform is going to have 2 parts:

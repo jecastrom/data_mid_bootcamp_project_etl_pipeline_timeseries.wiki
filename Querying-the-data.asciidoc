@@ -149,5 +149,5 @@ print(everything_df)
 
 TIP: I have successfully been able to query the air quality data in InfluxDB running on a AWS EC2 Docker container from my local Jupyter notebook
 
-image::https://user-images.githubusercontent.com/63274055/155985152-0100b519-e6db-481d-88c1-dc35b3487186.png[width=800]
+image::https://user-images.githubusercontent.com/63274055/155985152-0100b519-e6db-481d-88c1-dc35b3487186.png[width=1200]
 

@@ -65,7 +65,7 @@ image::{image-url-ironhack}[width=1200]
 
 * I provisioned a EC2 instance in AWS running Ubuntu. Docker is already installed by default on the EC2 Cloud9 instance.
 
-image::https://user-images.githubusercontent.com/63274055/155895818-2b6befbe-50d1-400e-bbdc-e47f77fe380b.png[width=800]
+image::https://user-images.githubusercontent.com/63274055/155895818-2b6befbe-50d1-400e-bbdc-e47f77fe380b.png[width=1200]
 
 ====
 ''''
@@ -73,7 +73,7 @@ image::https://user-images.githubusercontent.com/63274055/155895818-2b6befbe-50d
 
 * On the security group, I have set two Inbound Rules (this are nothing but firewall rules). I have opened the port 8086 to access InfluxDB and the port 3000 to access Grafana using the `Public IPv4 DNS` name.
 
-image::https://user-images.githubusercontent.com/63274055/155896199-3155b474-e69c-48a0-ac62-83b0969560de.png[width=600]
+image::https://user-images.githubusercontent.com/63274055/155896199-3155b474-e69c-48a0-ac62-83b0969560de.png[width=1200]
 
 ====
 ''''
@@ -82,7 +82,7 @@ image::https://user-images.githubusercontent.com/63274055/155896199-3155b474-e69
 
 * To avoid having a new IP address every time I stop and start the instance, in order to have a fixed Public IPv4 address, I set up Elastic IP and associated it to the EC2 Cloud9 instance.
 
-image::https://user-images.githubusercontent.com/63274055/155896874-81e602ec-e11c-4827-8c65-c52646a5fb40.png[width=800]
+image::https://user-images.githubusercontent.com/63274055/155896874-81e602ec-e11c-4827-8c65-c52646a5fb40.png[width=1200]
 
 ====
 ''''

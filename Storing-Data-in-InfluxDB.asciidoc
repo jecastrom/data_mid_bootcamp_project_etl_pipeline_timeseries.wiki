@@ -1,7 +1,8 @@
 image::https://user-images.githubusercontent.com/63274055/160404410-83e704c9-33e4-4d47-95dd-670c8fee426f.png[width=1200]
 
 
-== How is the data stored in the database (InfluxDB)
+== How is the data stored in the database (InfluxDB)  
+https://user-images.githubusercontent.com/63274055/155885913-00b3804f-9caf-4932-a586-13e4b244b72e.png[Enlarged image]
 
 image::https://user-images.githubusercontent.com/63274055/155885913-00b3804f-9caf-4932-a586-13e4b244b72e.png[width=900]
 

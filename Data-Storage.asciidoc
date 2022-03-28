@@ -1,0 +1,4 @@
+== How is the data stored in the database (InfluxDB)
+
+image::https://user-images.githubusercontent.com/63274055/155885913-00b3804f-9caf-4932-a586-13e4b244b72e.png[width=900]
+

@@ -108,7 +108,7 @@ _DEWP_: dew point temperature (degree Celsius): The dew point is the temperature
 	station: name of the air-quality monitoring site
 
 
-image::https://user-images.githubusercontent.com/63274055/155881047-89febaf1-7c06-45c8-97c5-3fe312119177.png[width=800]
+image::https://user-images.githubusercontent.com/63274055/155881047-89febaf1-7c06-45c8-97c5-3fe312119177.png[width=1200]
 
 === External API for real-time data
 

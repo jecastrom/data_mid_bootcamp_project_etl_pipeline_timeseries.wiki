@@ -1,0 +1,36 @@
+
+== Building Part I, step 4 and 5 (Setting up a Grafana dashboard in the AWS EC2 instance and query the data)
+
+image::https://user-images.githubusercontent.com/63274055/156251632-20b23e64-4707-4d09-96c6-ce6e06971a81.png[width=800]
+
+1.- Connecting Grafana to our database InfluxDB
+
+
+* In the Grafana UI go  to: `Configuration => Data sources => Add data source`
+
+image::https://user-images.githubusercontent.com/63274055/156043501-e161f486-5a99-4833-a517-b260ba62f8c9.png[width=600]
+
+* Complete the data source information:
+
+image::https://user-images.githubusercontent.com/63274055/156050397-2c12786c-21e5-4ffc-adbc-208e8350ed0e.png[width=800]
+
+====
+''''
+====
+
+2.- Grafana dashboard for InfluxDB
+
+The most important element in Grafana to setup a dashboard is adding the InfluxDB query, which has to be in Flux scripting language.
+
+While I improve my Flux fluency, which is as good as my Latin, I grabbed the query from the query builder of InfluxDB which is pretty handy.
+
+image::https://user-images.githubusercontent.com/63274055/156060667-003edbd6-1af8-4a38-aa5c-33824b8e0b0c.png[width=800]
+
+====
+''''
+====
+
+Here is the Grafana dashboard with Historical Air Quality data from Shenyang-Aotizhongxin, China.
+
+image::https://user-images.githubusercontent.com/63274055/156063961-85025498-76b5-43da-9269-c4ef68418c91.png[width=800]
+

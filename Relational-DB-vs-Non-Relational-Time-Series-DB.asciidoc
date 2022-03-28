@@ -1,0 +1,7 @@
+== Choice between relational DB vs Non-Relational Time Series DB
+
+When we deal with time series data, nothing stops us from using a relational database. This is the case specially when the amount of data is not significant. However if we are going to have a lot of traffic, sensor readings, this normally means massive quantities of data. In this case then a non-sql database and specifically a time series database is the best option.
+
+Relational databases are not designed to have a timestamp as the primary key (PK), as an index. They need to be generic and allow for sorting and querying according to multiple different columns, keys and indexes, TSDBs are specific for querying and sorting data according to its timestamp (PK) and are therefore much more efficient and faster when doing that compared to relational databases.
+
+One very useful functionallity of TSDB's to keep resources to an cost efficient level, they handle retention periods. Also calculations and aggregations are processed within the database making them faster.

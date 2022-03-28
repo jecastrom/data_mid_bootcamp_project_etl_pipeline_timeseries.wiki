@@ -60,7 +60,6 @@ endif::[]
 image::{image-url-ironhack}[width=70]
 
 
-== Setting up InfluxDB 
 
 Created a token in InfluxDB so I was able to write data into the database from the python client.
 

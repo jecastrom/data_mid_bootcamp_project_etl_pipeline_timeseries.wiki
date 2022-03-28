@@ -1,0 +1,36 @@
+
+
+
+== What I am going to build
+
+
+The platform is going to have 2 parts:
+
+* Part I: Ingestion of the CSV files
+* Part II: Ingestion of the API json files
+
+
+
+image::https://user-images.githubusercontent.com/63274055/155882508-9521a27a-ab84-4b6f-9b1e-ed2dd7f3ffd5.png[width=800]
+
+* Part I:
+
+. CSV files to be worked on which are the time series dataset
+
+. Then I am going to create a Python ingestion program. This program is going to take the csv file,
+
+. and is going to write it into the InfluxDB database, hosted as a Docker container. Once the data is in InfluxDB, (where the data and aggregations are stored) 
+
+. then I can set up a dashboard in Grafana, also hosted in a Docker container and query the data from InfluxDB
+
+. The "Client" is the pc of the stakeholders from which the Grafana UI will be accessed to the AWS EC2 instance with an URL
+
+* Part II:
+
+. Accesing the external Weather API
+
+. and have a Python integration script which will query data from the Weather API and then write it to 
+
+. the InfluxDB database 
+
+.  Finlay the steps 4 and 5 repeat as in Part I.

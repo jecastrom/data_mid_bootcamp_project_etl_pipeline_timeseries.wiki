@@ -73,13 +73,21 @@ APIs, short for Application Programming Interfaces, are software-to-software int
 
 [NOTE]
 ====
+
 What is an API Call:
 
 An API call is the process of a client application submitting a request to an API and that API retrieving the requested data from the external server or program and delivering it back to the client.
 ====
 
+https://user-images.githubusercontent.com/63274055/156236321-2d170d60-0229-4453-b937-2b251ecc688c.png[Enlarge image]
 
-image::https://user-images.githubusercontent.com/63274055/156236321-2d170d60-0229-4453-b937-2b251ecc688c.png[width=800]
+
+image::https://user-images.githubusercontent.com/63274055/156236321-2d170d60-0229-4453-b937-2b251ecc688c.png[width=1200]
+
+====
+''''
+====
+
 
 {url-live}[Ingestion of live Data from the Weather API to InfluxDB on AWS EC2 instance Jupyter Notebook]
 
@@ -88,6 +96,8 @@ image::https://user-images.githubusercontent.com/63274055/156236321-2d170d60-022
 ====
 
 In order to separate the historical data coming from the csv files and the live data coming from the weather API, I needed to create a different bucket in InfluxDB.
+
+https://user-images.githubusercontent.com/63274055/156357096-7b137d2f-7c5c-4a9f-80ee-5a1b48e1b901.png[Enlarge image]
 
 image::https://user-images.githubusercontent.com/63274055/156357096-7b137d2f-7c5c-4a9f-80ee-5a1b48e1b901.png[width=400]
 

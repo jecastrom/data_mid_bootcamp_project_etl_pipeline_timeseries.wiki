@@ -1,3 +1,64 @@
+:stylesheet: boot-darkly.css
+:linkcss: boot-darkly.css
+:image-url-ironhack: https://user-images.githubusercontent.com/23629340/40541063-a07a0a8a-601a-11e8-91b5-2f13e4e6b441.png
+:my-name: Jorge Castro DAPT NOV2021
+:description:
+//:fn-xxx: Add the explanation foot note here bla bla
+:url-dash-3: http://ec2-3-120-10-156.eu-central-1.compute.amazonaws.com:3000/d/HYlvKIEnz/air-pollutants-concentration-levels-hourly-last-24h-berlin-germany?orgId=2&from=1647207099426&to=1647293499426
+:url-dash-1: http://ec2-3-120-10-156.eu-central-1.compute.amazonaws.com:3000/d/Wr6huVE7z/historic-air-quality-data-beijin-aotizhongxin-all-metrics?orgId=2&from=1356994800000&to=1483225200000
+:url-dash-2: http://ec2-3-120-10-156.eu-central-1.compute.amazonaws.com:3000/d/c9BU94Pnk/air-quality-data-feed-every-hour-all-metrics-berlin-germany?orgId=2&from=1647172579093&to=1647258979094
+:url-dataset: https://www.kaggle.com/sid321axn/beijing-multisite-airquality-data-set
+:url-dataset2: https://archive.ics.uci.edu/ml/datasets/Beijing+Multi-Site+Air-Quality+Data
+:url-api: https://www.weatherapi.com/docs/
+:url-influx: https://www.influxdata.com
+:url-grafana: https://grafana.com/
+:url-insert: https://github.com/jecastrom/time_series_pro/blob/master/files_for_project/PRSA_Data_20130301-20170228/01_insert.ipynb
+:url-query: https://github.com/jecastrom/time_series_pro/blob/master/files_for_project/PRSA_Data_20130301-20170228/02_query.ipynb
+:url-live: https://github.com/jecastrom/time_series_pro/blob/master/files_for_project/PRSA_Data_20130301-20170228/03_live_data_weather_api_V2.ipynb
+:toc:
+:toc-title: Build and deploy a Data Ingestion Pipeline Pull
+:toc-placement!:
+:toclevels: 5
+ifdef::env-github[]
+:sectnums:
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+:experimental:
+:table-caption!:
+:example-caption!:
+:figure-caption!:
+:idprefix:
+:idseparator: -
+:linkattrs:
+:fontawesome-ref: http://fortawesome.github.io/Font-Awesome
+:icon-inline: {user-ref}/#inline-icons
+:icon-attribute: {user-ref}/#size-rotate-and-flip
+:video-ref: {user-ref}/#video
+:checklist-ref: {user-ref}/#checklists
+:list-marker: {user-ref}/#custom-markers
+:list-number: {user-ref}/#numbering-styles
+:imagesdir-ref: {user-ref}/#imagesdir
+:image-attributes: {user-ref}/#put-images-in-their-place
+:toc-ref: {user-ref}/#table-of-contents
+:para-ref: {user-ref}/#paragraph
+:literal-ref: {user-ref}/#literal-text-and-blocks
+:admon-ref: {user-ref}/#admonition
+:bold-ref: {user-ref}/#bold-and-italic
+:quote-ref: {user-ref}/#quotation-marks-and-apostrophes
+:sub-ref: {user-ref}/#subscript-and-superscript
+:mono-ref: {user-ref}/#monospace
+:css-ref: {user-ref}/#custom-styling-with-attributes
+:pass-ref: {user-ref}/#passthrough-macros
+endif::[]
+ifndef::env-github[]
+:imagesdir: ./
+endif::[]
+
+image::{image-url-ironhack}[width=70]
+
 
 == Automating workflow: Data Ingestion from the Weather API to InfluxDB on AWS EC2 instance
 https://github.com/jecastrom/time_series_pro/blob/master/files_for_project/PRSA_Data_20130301-20170228/04_live_data_weather_api_schedule.ipynb[Automating workflow: Jupyter Notebook]

@@ -83,7 +83,7 @@ Access patterns:
 
 3.- Sensor
 
-image::https://user-images.githubusercontent.com/63274055/155858881-87e70763-f16b-4e37-bed6-dc420b490b99.png[width=800]
+image::https://user-images.githubusercontent.com/63274055/155858881-87e70763-f16b-4e37-bed6-dc420b490b99.png[width=600]
 
 === Schema design to be implemented
 

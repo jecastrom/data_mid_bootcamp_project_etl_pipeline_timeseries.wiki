@@ -59,7 +59,6 @@ endif::[]
 
 image::{image-url-ironhack}[width=70]
 
-== Data Sources
 
 For this project I will use weather data, specifically Multi-Site Air-Quality Data:
 

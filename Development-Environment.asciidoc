@@ -123,7 +123,7 @@ to verify that the containers are running:
 docker ps
 ```
 
-image::https://user-images.githubusercontent.com/63274055/155902967-f700133d-1d89-4eeb-a806-15be535441fa.png[width=800]
+image::https://user-images.githubusercontent.com/63274055/155902967-f700133d-1d89-4eeb-a806-15be535441fa.png[width=1200]
 
 === Start docker containers automatically
 

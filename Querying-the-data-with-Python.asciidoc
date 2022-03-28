@@ -1,0 +1,92 @@
+
+
+== Querying the data with Python
+
+{url-query}[Querying the air quality data from InfluxDB using Python. Jupyter Notebook]
+
+
+Now that I have successfully written the data to InfluxDB, instead of querying the data with the InfluxDB UI, I will do it using Python. In this way, an end user has the flexibility to work with the data using a Pandas DataFrame.
+
+
+* Importing libraries
+
+```py
+import pandas as pd
+import influxdb_client
+from influxdb_client.client.write_api import SYNCHRONOUS
+import influxdb_client.client.influxdb_client
+```
+
+* Created a the connection string to InfluxDB
+
+```py
+#Setting up Database (Connection string)
+client = influxdb_client.InfluxDBClient(
+    url='ec2-35-157-40-78.eu-central-1.compute.amazonaws.com:8086',
+    token='z7o_5pRpzKhz6yv9eJezq575NsOfQJkzVukK8YfSkrqZ_B-RHZs1f2mYoOR67J6mKb_Wh_clzBuhz0AVTTW0Sg==',
+    org='my-org'
+)
+```
+
+
+
+* Instantiate the query client
+
+```py
+queryAPI = client.query_api()
+```
+
+[NOTE]
+====
+Unpacking this sentence:
+
+In programming, `instantiation` is the creation of a real `instance` or particular realization of an abstraction or template such as a class of objects or a computer process. To instantiate is to create such an instance by, for example, defining one particular variation of object within a class, giving it a name, and locating it in some physical place.
+
+An instance, in object-oriented programming (OOP), is a specific realization of any object.
+====
+
+
+* Created a flux query and store it on a variable (Flux is the InfluxDB query language)
+
+
+```py
+myquery_location = '''
+from(bucket: "air-quality") |> range(start: 2013-03-25T00:00:00Z, stop: 2013-05-01T00:00:00Z)' \
+'|> filter(fn: (r) => r["_measurement"] == "location-tag-only")' \
+'|> filter(fn: (r) => r["_field"] == "TEMP")
+'''
+```
+
+* Creating a DataFrame with the data I am querying
+```py
+location_df = queryAPI.query_data_frame( query= myquery_location)
+```
+
+* To see the data
+
+```py
+print(location_df.info())
+print(location_df)
+```
+
+* A second query
+
+```py
+myquery_everything = '''
+from(bucket: "air-quality") |> range(start: 2013-03-25T00:00:00Z, stop: 2013-05-01T00:00:00Z)' \
+'|> filter(fn: (r) => r["_measurement"] == "full-tags")' \
+'|> filter(fn: (r) => r["_field"] == "TEMP")'''
+```
+
+```py
+everything_df = queryAPI.query_data_frame( query= myquery_everything)
+```
+```py
+print(everything_df)
+```
+
+
+TIP: I have successfully been able to query the air quality data in InfluxDB running on a AWS EC2 Docker container from my local Jupyter notebook
+
+image::https://user-images.githubusercontent.com/63274055/155985152-0100b519-e6db-481d-88c1-dc35b3487186.png[width=800]
+

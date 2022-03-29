@@ -71,6 +71,11 @@ image::https://user-images.githubusercontent.com/63274055/156252197-e2730015-82f
 ====
 ''''
 ====
+image::https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/blob/master/img/pipe%20P1.gif[width=800]
+
+====
+''''
+====
 
 
 {url-insert}[Building Part I, steps 1, 2 and 3 Jupyter Notebook]   

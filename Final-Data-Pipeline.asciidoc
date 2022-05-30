@@ -68,8 +68,6 @@ image::{image-url-ironhack}[width=1200]
 
 {url-dash-2}[Air Quality Data Live Feed - All Metrics-  Berlin - Germany]
 
-== The final Data Pipeline (Animated schema)
 
-image::https://github.com/jecastrom/data_mid_bootcamp_project_etl_pipeline_timeseries/blob/master/img/pipe.gif[width=800]
 
 
